@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Z.ai account login validator — one-command launcher for InstaBox / Linux.
 #
-#   bash <(curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/main/start.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/refs/heads/main/start.sh)
 #
 # or (works even without process substitution, e.g. inside `sh -c`):
-#   curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/main/start.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/refs/heads/main/start.sh | bash
 #
 # What it does:
 #   1. downloads/updates a.mjs into ~/zai-validator/
@@ -13,7 +13,7 @@
 #   4. opens the interactive tool; results are saved in ~/zai-validator/
 set -u
 
-REPO_RAW="${REPO_RAW:-https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/main}"
+REPO_RAW="${REPO_RAW:-https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/refs/heads/main}"
 WORK="${WORK:-$HOME/zai-validator}"
 CDP_PORT="${CDP_PORT:-9222}"
 CDP="http://127.0.0.1:${CDP_PORT}"

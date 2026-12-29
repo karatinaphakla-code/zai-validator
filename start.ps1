@@ -3,7 +3,7 @@
 # Downloads/updates a.mjs into %USERPROFILE%\zai-validator, starts Chrome/Edge with
 # remote debugging on 127.0.0.1:9222 (reuses one if already running), then runs the tool.
 $ErrorActionPreference = 'Stop'
-$Raw  = if ($env:REPO_RAW) { $env:REPO_RAW } else { 'https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/main' }
+$Raw  = if ($env:REPO_RAW) { $env:REPO_RAW } else { 'https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/refs/heads/main' }
 $Work = if ($env:WORK) { $env:WORK } else { Join-Path $env:USERPROFILE 'zai-validator' }
 New-Item -ItemType Directory -Force -Path $Work | Out-Null
 Set-Location $Work

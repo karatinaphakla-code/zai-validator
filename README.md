@@ -13,13 +13,13 @@ Create a sandbox on the default **`agent-browser`** template (it ships Node 22, 
 Xvfb and xdotool). Then in the box terminal / exec run:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/main/start.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/refs/heads/main/start.sh)
 ```
 
 or, if your shell does not support `<(...)`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/main/start.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karatinaphakla-code/zai-validator/refs/heads/main/start.sh | bash
 ```
 
 The script:
