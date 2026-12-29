@@ -34,15 +34,17 @@ fi
 
 # 2. Latest tool from GitHub
 say "downloading latest a.mjs ..."
-if ! curl -fsSL --max-time 30 "$REPO_RAW/a.mjs?ts=$(date +%s)" -o "$WORK/a.mjs.tmp"; then
+TMP_TOOL="$WORK/a.new.mjs" # keep .mjs extension so `node --check` parses it as an ES module
+if ! curl -fsSL --max-time 30 "$REPO_RAW/a.mjs?ts=$(date +%s)" -o "$TMP_TOOL"; then
   err "download failed: $REPO_RAW/a.mjs"
   exit 1
 fi
-if ! node --check "$WORK/a.mjs.tmp" 2>/dev/null; then
+if ! node --check "$TMP_TOOL" 2>/dev/null; then
+  rm -f "$TMP_TOOL"
   err "downloaded a.mjs failed syntax check"
   exit 1
 fi
-mv "$WORK/a.mjs.tmp" "$WORK/a.mjs"
+mv "$TMP_TOOL" "$WORK/a.mjs"
 
 # 3. Chromium with remote debugging on CDP_PORT
 cdp_up() { curl -fsS --max-time 2 "$CDP/json/version" >/dev/null 2>&1; }

@@ -12,10 +12,11 @@ $tool = Join-Path $Work 'a.mjs'
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node 22+ is required (https://nodejs.org)' }
 
 Write-Host '[start] downloading latest a.mjs ...'
-Invoke-WebRequest -UseBasicParsing -Uri "$Raw/a.mjs?ts=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -OutFile "$tool.tmp"
-node --check "$tool.tmp"
-if ($LASTEXITCODE -ne 0) { Remove-Item -Force "$tool.tmp" -ErrorAction SilentlyContinue; throw 'downloaded a.mjs failed syntax check' }
-Move-Item -Force "$tool.tmp" $tool
+$tmpTool = Join-Path $Work 'a.new.mjs'  # keep .mjs extension so `node --check` parses it as an ES module
+Invoke-WebRequest -UseBasicParsing -Uri "$Raw/a.mjs?ts=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -OutFile $tmpTool
+node --check $tmpTool
+if ($LASTEXITCODE -ne 0) { Remove-Item -Force $tmpTool -ErrorAction SilentlyContinue; throw 'downloaded a.mjs failed syntax check' }
+Move-Item -Force $tmpTool $tool
 
 function Test-Cdp {
   try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 'http://127.0.0.1:9222/json/version' | Out-Null; return $true } catch { return $false }
