@@ -1,0 +1,12 @@
+# runtime output / local state
+valid.txt
+invalid.txt
+blocked.txt
+other.txt
+accounts.txt
+logs/
+chrome-profile/
+*.log
+*.tmp
+*.tgz
+capdump*/
